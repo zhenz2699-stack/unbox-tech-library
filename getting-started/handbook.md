@@ -1,4 +1,4 @@
-# UNBOX 通用 VPS 入门手册
+# unboxvps加码频道 通用 VPS 入门手册
 
 版本：1.0｜核查日期：2026-12-07｜适用读者：个人用户、小团队和中小企业的网站维护者。
 
@@ -77,14 +77,14 @@ sudo apt install sudo ufw nginx unattended-upgrades
 若服务商已经给了可 sudo 的普通账号，可继续使用；否则由 root 执行：
 
 ```bash
-adduser unbox
-usermod -aG sudo unbox
+adduser unboxvps加码频道
+usermod -aG sudo unboxvps加码频道
 ```
 
-为 unbox 设置独立强密码，用于 sudo。电脑另开一个窗口验证：
+为 unboxvps加码频道 设置独立强密码，用于 sudo。电脑另开一个窗口验证：
 
 ```bash
-ssh -p 12345 unbox@203.0.113.10
+ssh -p 12345 unboxvps加码频道@203.0.113.10
 ```
 
 新窗口在服务器运行 sudo -v，应能完成权限验证。旧 root 会话保留到后续检查结束。
@@ -99,7 +99,7 @@ ssh-keygen -t ed25519 -f ~/.ssh/unbox_vps
 
 显示公钥：macOS 用 cat ~/.ssh/unbox_vps.pub；Windows PowerShell 用 Get-Content $HOME/.ssh/unbox_vps.pub。只复制以 ssh-ed25519 开头的整行公钥。没有 .pub 的文件是私钥，应留在电脑并加密备份。
 
-在已登录的 unbox 服务器会话执行：
+在已登录的 unboxvps加码频道 服务器会话执行：
 
 ```bash
 mkdir -p ~/.ssh
@@ -108,12 +108,12 @@ nano ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
 ```
 
-在编辑器中追加公钥，保留已有内容，每个公钥一行；nano 用 Ctrl+O、回车保存，Ctrl+X 退出。若没有 nano，先 sudo apt install nano。不要在 root 的目录中误配置 unbox 的公钥。
+在编辑器中追加公钥，保留已有内容，每个公钥一行；nano 用 Ctrl+O、回车保存，Ctrl+X 退出。若没有 nano，先 sudo apt install nano。不要在 root 的目录中误配置 unboxvps加码频道 的公钥。
 
 在电脑新开窗口，强制只测试公钥认证：
 
 ```bash
-ssh -i ~/.ssh/unbox_vps -o PreferredAuthentications=publickey -o PasswordAuthentication=no -p 12345 unbox@203.0.113.10
+ssh -i ~/.ssh/unbox_vps -o PreferredAuthentications=publickey -o PasswordAuthentication=no -p 12345 unboxvps加码频道@203.0.113.10
 ```
 
 输入密钥口令后登录成功，并且 sudo -v 成功，才继续。如果密钥失败，检查所属用户与权限，不要关闭密码入口。
@@ -123,8 +123,8 @@ ssh -i ~/.ssh/unbox_vps -o PreferredAuthentications=publickey -o PasswordAuthent
 在服务器先备份 SSH 配置：
 
 ```bash
-sudo cp -a /etc/ssh /root/ssh-config-before-unbox
-sudo nano /etc/ssh/sshd_config.d/00-unbox.conf
+sudo cp -a /etc/ssh /root/ssh-config-before-unboxvps加码频道
+sudo nano /etc/ssh/sshd_config.d/00-unboxvps加码频道.conf
 ```
 
 写入：
@@ -177,10 +177,10 @@ sudo ufw status verbose
 ### 5.1 在服务器准备页面
 
 ```bash
-sudo install -d -m 755 /var/www/unbox
-printf '%s\n' '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>我的网站</title><h1>网站已上线</h1></html>' | sudo tee /var/www/unbox/index.html >/dev/null
-sudo chmod 644 /var/www/unbox/index.html
-sudo nano /etc/nginx/sites-available/unbox
+sudo install -d -m 755 /var/www/unboxvps加码频道
+printf '%s\n' '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>我的网站</title><h1>网站已上线</h1></html>' | sudo tee /var/www/unboxvps加码频道/index.html >/dev/null
+sudo chmod 644 /var/www/unboxvps加码频道/index.html
+sudo nano /etc/nginx/sites-available/unboxvps加码频道
 ```
 
 写入以下内容，把两处 example.com 替换为自己的域名：
@@ -190,7 +190,7 @@ server {
     listen 80;
     listen [::]:80;
     server_name example.com;
-    root /var/www/unbox;
+    root /var/www/unboxvps加码频道;
     index index.html;
     location / {
         try_files $uri $uri/ =404;
@@ -201,7 +201,7 @@ server {
 若机器禁用 IPv6，移除 [::] 监听行。启用新站点：
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/unbox /etc/nginx/sites-enabled/unbox
+sudo ln -s /etc/nginx/sites-available/unboxvps加码频道 /etc/nginx/sites-enabled/unboxvps加码频道
 sudo nginx -t
 sudo systemctl enable --now nginx
 sudo systemctl reload nginx
@@ -245,24 +245,24 @@ systemctl list-timers --all | grep -i certbot
 在服务器执行，记录输出的文件名。目录有密码和证书私钥，故只允许管理员读取：
 
 ```bash
-sudo install -d -m 700 /var/backups/unbox
-sudo bash -c 'umask 077; tar -czf /var/backups/unbox/site-$(date +%F-%H%M%S).tar.gz -C / var/www/unbox etc/nginx etc/letsencrypt'
-sudo ls -lh /var/backups/unbox
+sudo install -d -m 700 /var/backups/unboxvps加码频道
+sudo bash -c 'umask 077; tar -czf /var/backups/unboxvps加码频道/site-$(date +%F-%H%M%S).tar.gz -C / var/www/unboxvps加码频道 etc/nginx etc/letsencrypt'
+sudo ls -lh /var/backups/unboxvps加码频道
 ```
 
 任何 tar 报错都要处理；命令仅覆盖本章静态站点，不含数据库、邮件或其他应用。动态站点必须先用数据库官方工具做一致性导出，并备份上传文件和配置；不能直接打包正在写入的数据库目录。
 
-选取刚生成的实际文件名，替换下方 site-时间.tar.gz。在服务器的 unbox 会话执行：
+选取刚生成的实际文件名，替换下方 site-时间.tar.gz。在服务器的 unboxvps加码频道 会话执行：
 
 ```bash
-sudo install -m 600 -o unbox -g unbox /var/backups/unbox/site-时间.tar.gz /home/unbox/site-时间.tar.gz
-sha256sum /home/unbox/site-时间.tar.gz
+sudo install -m 600 -o unboxvps加码频道 -g unboxvps加码频道 /var/backups/unboxvps加码频道/site-时间.tar.gz /home/unboxvps加码频道/site-时间.tar.gz
+sha256sum /home/unboxvps加码频道/site-时间.tar.gz
 ```
 
 在电脑的备份目录执行（scp 的端口参数是大写 -P）：
 
 ```bash
-scp -i ~/.ssh/unbox_vps -P 12345 unbox@203.0.113.10:site-时间.tar.gz .
+scp -i ~/.ssh/unbox_vps -P 12345 unboxvps加码频道@203.0.113.10:site-时间.tar.gz .
 ```
 
 电脑核对 SHA-256：macOS 用 shasum -a 256 site-时间.tar.gz；Windows 用 Get-FileHash .\site-时间.tar.gz -Algorithm SHA256。两端结果应相同。把下载文件放入加密存储；确认异机副本无误后，可删除服务器家目录中的中转副本，保留备份目录中的正式副本。校验和只能检验传输完整性，不能替代恢复测试。
@@ -277,7 +277,7 @@ mkdir -m 700 restore-check
 tar -xzf site-时间.tar.gz -C restore-check
 ```
 
-只恢复来源可信、已核对路径的归档。先检查 restore-check/var/www/unbox 的页面；需要完整恢复时，备份目标机当前配置，再由管理员把网站文件和配置放回原路径，恢复正确的所有者与权限。证书私钥只给必要账户读取。Nginx 配置用 nginx -t 验证后再重载，必要时重新签发证书。迁移前用测试域名或本地 hosts 验证页面、HTTPS 和续期，不急于修改正式 DNS。动态应用还必须验证数据库恢复和业务数据一致。
+只恢复来源可信、已核对路径的归档。先检查 restore-check/var/www/unboxvps加码频道 的页面；需要完整恢复时，备份目标机当前配置，再由管理员把网站文件和配置放回原路径，恢复正确的所有者与权限。证书私钥只给必要账户读取。Nginx 配置用 nginx -t 验证后再重载，必要时重新签发证书。迁移前用测试域名或本地 hosts 验证页面、HTTPS 和续期，不急于修改正式 DNS。动态应用还必须验证数据库恢复和业务数据一致。
 
 ### 6.3 把备份变成维护流程
 
@@ -368,5 +368,5 @@ sudo journalctl -p err --since today
 
 ---
 
-[返回 UNBOX 技术资料库](../README.md)
+[返回 unboxvps加码频道 技术资料库](../README.md)
 

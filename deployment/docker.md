@@ -1,6 +1,6 @@
 # Ubuntu 安装 Docker 与 Compose
 
-> UNBOX 技术资料库 · GitHub 整理版 · 整理日期：2026-12-08
+> unboxvps加码频道 技术资料库 · GitHub 整理版 · 整理日期：2026-12-08
 > 基于官网资料重新编排；官方文档对照与编辑审阅不等于真实服务器实测。示例按适用条件替换，已有业务先备份。
 
 适用：全新 Ubuntu 24.04 LTS、具备 sudo 权限。已有 Docker、Podman、Kubernetes 或业务容器时，先盘点版本、卷和备份，不执行卸载或清空目录。Docker 官方便捷脚本面向开发测试，本版改为官方 APT 源方案。

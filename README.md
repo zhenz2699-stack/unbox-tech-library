@@ -1,10 +1,10 @@
-# UNBOX 技术资料库
+# unboxvps加码频道 技术资料库
 
-面向个人、小团队与中小企业的 VPS 技术文档。整理自 [UNBOX 官网](https://unboxvps.com)，围绕首次登录、部署、安全、备份与排查提供可维护的 Markdown 资料。
+面向个人、小团队与中小企业的 VPS 技术文档。整理自 [unboxvps加码频道 官网](https://unboxvps.com)，围绕首次登录、部署、安全、备份与排查提供可维护的 Markdown 资料。
 
 **第一次使用 VPS？先读[通用入门手册](getting-started/handbook.md)。**
 
-首版整理：2026-12-08。共 15 篇文档，覆盖 19 篇官网来源；重复的 SSH 排查、初始化和迁移文章已合并。原有 [unbox-guide](https://github.com/zhenz2699-stack/unbox-guide) 继续保留。
+首版整理：2026-12-08。共 15 篇文档，覆盖 19 篇官网来源；重复的 SSH 排查、初始化和迁移文章已合并。原有 [unboxvps加码频道-guide](https://github.com/zhenz2699-stack/unbox-guide) 继续保留。
 
 ## 阅读路径
 

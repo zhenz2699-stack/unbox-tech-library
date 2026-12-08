@@ -1,6 +1,6 @@
 # SSH 报错与六层排查
 
-> UNBOX 技术资料库 · GitHub 整理版 · 整理日期：2026-12-08
+> unboxvps加码频道 技术资料库 · GitHub 整理版 · 整理日期：2026-12-08
 > 基于官网资料重新编排；官方文档对照与编辑审阅不等于真实服务器实测。示例按适用条件替换，已有业务先备份。
 
 先记录完整报错和发生时间，按“面板状态 → 地址/DNS → TCP → 服务 → 认证 → 会话”定位。不要因 ping 不通就重装、换 IP 或断定机器被封。
@@ -8,7 +8,7 @@
 ## 电脑端
 
 ```bash
-ssh -v -o IdentitiesOnly=yes -i ~/.ssh/unbox_vps -p 12345 unbox@203.0.113.10
+ssh -v -o IdentitiesOnly=yes -i ~/.ssh/unbox_vps -p 12345 unboxvps加码频道@203.0.113.10
 ```
 
 Windows 测端口：Test-NetConnection 203.0.113.10 -Port 12345。
